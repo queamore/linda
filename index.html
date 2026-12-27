@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101114">
+<title>Linda – Handgemachte Armbänder</title>
+<style>
+:root{--bg:#101114;--surface:#191b20;--surface2:#22252c;--text:#f4f1ec;--muted:#b7b1a7;--accent:#c6a76b;--line:#393a3d;--heroShade:rgba(5,7,10,.48)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif;transition:background .3s,color .3s}button,input{font:inherit}button{cursor:pointer}
+body[data-theme="blue"]{--bg:#071b31;--surface:#0d2945;--surface2:#143858;--text:#f2f7fb;--muted:#b8c9d8;--accent:#91b8d7;--line:#31506b;--heroShade:rgba(4,17,31,.5)}
+body[data-theme="gold"]{--bg:#17130d;--surface:#241d12;--surface2:#302719;--text:#f8f0df;--muted:#cbbd9e;--accent:#d4b36e;--line:#59482c;--heroShade:rgba(12,9,4,.52)}
+body[data-theme="pink"]{--bg:#2b1721;--surface:#3a202d;--surface2:#4a2b3a;--text:#fff3f6;--muted:#d8b9c5;--accent:#e5a9c1;--line:#684456;--heroShade:rgba(30,10,20,.48)}
+body[data-theme="black"]{--bg:#111214;--surface:#1b1c1f;--surface2:#25272b;--text:#f4f2ee;--muted:#b9b8b4;--accent:#c4c0b6;--line:#414247;--heroShade:rgba(0,0,0,.58)}
+a{color:inherit} .intro{height:100svh;min-height:520px;position:relative;background:#050505;display:grid;place-items:center;overflow:hidden}
+.intro video{position:absolute;width:100%;height:100%;inset:0;object-fit:cover}
+.intro:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.65),transparent 55%,rgba(0,0,0,.2))}
+.intro-content{position:relative;z-index:1;text-align:center;padding:24px;max-width:760px}
+.eyebrow{letter-spacing:.3em;text-transform:uppercase;font-size:.7rem;color:#e3cf9e}
+.intro h1{font:400 clamp(3rem,8vw,6.6rem)/.98 Georgia,serif;letter-spacing:.06em;margin:18px 0 14px;text-shadow:0 3px 20px #000}
+.intro p{letter-spacing:.18em;text-transform:uppercase;font-size:.75rem;color:#eee4d4}
+.start-btn,.gold-btn{border:1px solid var(--accent);background:rgba(10,10,10,.68);color:#fff;padding:15px 25px;letter-spacing:.14em;text-transform:uppercase;font-size:.7rem;margin-top:22px}
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:15px;padding:14px max(4%,calc((100% - 1200px)/2));background:rgba(250,248,244,.95);backdrop-filter:blur(16px);border-bottom:1px solid #e4ddd2}
+.brand{font:1.8rem Georgia,serif;letter-spacing:.04em;text-decoration:none;color:#514236}.brand small{display:block;font:.5rem Arial,sans-serif;letter-spacing:.2em;text-align:center;margin-top:4px;color:#8b7964}
+.nav{display:flex;gap:24px}.nav a{text-decoration:none;text-transform:uppercase;letter-spacing:.14em;font-size:.68rem;color:#75695e}
+.tools{display:flex;gap:8px}.tool{border:1px solid var(--line);background:transparent;color:var(--text);padding:10px 13px;font-size:.72rem}
+.themebar{display:flex;align-items:center;justify-content:center;padding:18px 12px;border-bottom:1px solid #e4ddd2;flex-wrap:wrap}
+.themebar span{font-size:.64rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-right:5px}
+.swatch{border:1px solid var(--line);background:var(--surface);color:var(--text);padding:9px 14px;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase}
+.swatch[aria-pressed="true"]{outline:1px solid var(--accent);outline-offset:3px;color:var(--accent)}
+main{max-width:1200px;margin:auto;padding:75px 24px}
+.section-title{text-align:center;margin:0 auto 42px}.section-title .eyebrow{color:var(--accent)}.section-title h2{font:400 clamp(2.4rem,5vw,4.2rem) Georgia,serif;margin:13px 0}.section-title p{color:var(--muted);line-height:1.8;max-width:620px;margin:auto}
+.products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.product{display:flex;flex-direction:column;background:#fffdfa;border:1px solid #e8e0d5;min-height:0}
+.product-art{display:block;min-height:0;aspect-ratio:4/3;background:#eee8df;overflow:hidden}.product-art img{display:block;width:100%;height:100%;object-fit:cover}
+.product-info{padding:25px;display:flex;flex-direction:column;align-items:flex-start}
+.product-info small{color:#947c5b;letter-spacing:.2em;text-transform:uppercase;font-size:.62rem}
+.product-info h3{font:400 1.7rem Georgia,serif;margin:12px 0;color:#45392f}
+.product-info p{color:#756b61;font-size:.9rem;line-height:1.7;margin:0 0 18px}
+.add{margin-top:auto;border:1px solid #a48d70;background:transparent;color:#514236;padding:11px 15px;font-size:.67rem;letter-spacing:.13em;text-transform:uppercase}
+.add:hover,.gold-btn:hover,.start-btn:hover{background:var(--accent);color:#17130d}
+.info{margin:70px auto 0;text-align:center;border-top:1px solid #e4ddd2;padding:40px 10px 0;max-width:720px}
+.info h2{font:400 2rem Georgia,serif}.info p{color:#756b61;line-height:1.8}
+footer{text-align:center;border-top:1px solid #e4ddd2;padding:30px;color:#756b61;font-size:.75rem;letter-spacing:.1em}
+.cart-panel{color:#302b27;position:fixed;right:0;top:0;height:100dvh;width:min(440px,100%);background:#fffdfa;z-index:20;transform:translateX(105%);transition:transform .3s;padding:25px;box-shadow:-20px 0 60px #0006;overflow:auto;border-left:1px solid var(--line)}
+.cart-panel.open{transform:translateX(0)}.cart-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:15px}.cart-head h2{font:1.8rem Georgia,serif}.close{background:none;border:0;color:var(--text);font-size:1.6rem}
+.cart-item{display:flex;justify-content:space-between;gap:15px;padding:18px 0;border-bottom:1px solid var(--line)}.cart-item small{display:block;color:var(--muted);margin-top:5px}.qty{display:flex;align-items:center;gap:9px}.qty button{background:var(--surface2);color:var(--text);border:1px solid var(--line);width:28px;height:28px}
+.cart-total{display:flex;justify-content:space-between;padding:20px 0;font:1.25rem Georgia,serif}
+.checkout{width:100%;padding:15px;border:1px solid var(--accent);background:var(--accent);color:#17130d;letter-spacing:.12em;text-transform:uppercase;font-size:.72rem}
+.checkout:disabled{opacity:.45;cursor:not-allowed}
+.cart-note{font-size:.78rem;color:var(--muted);line-height:1.6}
+.empty{color:var(--muted);padding:25px 0}
+@media(max-width:760px){header{flex-wrap:wrap}.nav{order:3;width:100%;justify-content:center;gap:18px}.products{grid-template-columns:1fr}.product{grid-template-columns:38% 62%}.product-info{padding:18px}.product-art{font-size:3.6rem}.intro video{object-position:center}.intro h1{font-size:3.5rem}}
+
+.intro{transition:opacity .9s ease,visibility .9s ease}
+.intro.is-finished{opacity:0;visibility:hidden;pointer-events:none}
+.video-hint{margin-top:12px;color:#eee4d4;font-size:.68rem;letter-spacing:.08em;text-shadow:0 2px 8px #000}
+
+.order-form{display:grid;gap:12px;margin-top:20px;padding-top:18px;border-top:1px solid #e4ddd2}
+.order-form[hidden]{display:none}
+.order-form h3{font:1.35rem Georgia,serif;margin:0 0 4px;color:#514236}
+.order-form label{display:grid;gap:6px;color:#756b61;font-size:.78rem}
+.order-form input,.order-form textarea{width:100%;padding:11px;border:1px solid #d9d0c4;background:#fff;color:#302b27;border-radius:2px}
+.order-form input:focus,.order-form textarea:focus{outline:1px solid #a48d70}
+</style>
+</head>
+<body data-theme="black">
+<section class="intro" id="intro">
+  <video id="introVideo" playsinline preload="auto">
+    <source src="bracelet-intro.mp4" type="video/mp4">
+  </video>
+  <div class="intro-content">
+    <div class="eyebrow">LINDA · HANDGEMACHTE ARMBÄNDER</div>
+    <h1>LINDA</h1>
+    <p>Handgemacht mit Liebe</p>
+    <button class="start-btn" id="enterBtn">Video mit Ton starten</button>
+    <div id="videoHint" class="video-hint">Tippe, um das Video mit Sound abzuspielen</div>
+  </div>
+</section>
+<header>
+  <a class="brand" href="#intro">Linda<small>HANDGEMACHTE ARMBÄNDER</small></a>
+  <nav class="nav"><a href="#collection">Kollektion</a><a href="#story">Brand</a></nav>
+  <div class="tools"><button class="tool" id="cartOpen">Warenkorb <span id="cartCount">0</span></button></div>
+</header>
+<div class="themebar"><span>Vier handgemachte Designs · Jedes ein Unikat</span></div>
+<main>
+  <section id="collection">
+    <div class="section-title"><div class="eyebrow">DIE KOLLEKTION</div><h2>Mit Liebe handgemacht</h2><p>Vier einzigartige Farbwelten – liebevoll zusammengestellt und einzeln für dich präsentiert.</p></div>
+    <div class="products" id="products"></div>
+  </section>
+  <section class="info" id="story"><div class="eyebrow">LINDA</div><h2>Kleine Details. Mit Liebe gemacht.</h2><p>Handgemachte Armbänder, sorgfältig zusammengestellt – jedes Design mit seinem eigenen Charakter.</p></section>
+</main>
+<footer>© <span id="year"></span> LINDA · HANDGEMACHTE ARMBÄNDER</footer>
+<aside class="cart-panel" id="cartPanel" aria-label="Warenkorb">
+  <div class="cart-head"><h2>Dein Warenkorb</h2><button class="close" id="cartClose" aria-label="Schließen">×</button></div>
+  <div id="cartItems"></div>
+  <div class="cart-total"><span>Gesamtsumme</span><strong id="cartTotal">0,00 €</strong></div>
+  <button class="checkout" id="checkoutBtn" disabled>Bestellung auf Rechnung</button>
+  <p class="cart-note" id="checkoutNote">Du bestellst auf Rechnung: Die Ware wird versendet, die Rechnung liegt dem Paket bei. Die Zahlung erfolgt nach Erhalt per Überweisung.</p>
+  <form id="orderForm" action="https://formsubmit.co/melika.al@gmx.de" method="POST" class="order-form" hidden>
+    <input type="hidden" name="_subject" value="Neue Linda-Armband-Bestellung auf Rechnung">
+    <input type="hidden" name="_next" id="formSubmitNext" value="">
+    <input type="hidden" name="_template" value="table">
+    <input type="hidden" name="_captcha" value="true">
+    <input type="hidden" name="Bestellung" id="orderSummary">
+    <h3>Lieferdaten</h3>
+    <label>Vor- und Nachname<input name="Name" autocomplete="name" required></label>
+    <label>E-Mail-Adresse<input type="email" name="E-Mail" autocomplete="email" required></label>
+    <label>Straße und Hausnummer<input name="Straße und Hausnummer" autocomplete="street-address" required></label>
+    <label>PLZ<input name="Postleitzahl" autocomplete="postal-code" required></label>
+    <label>Ort<input name="Ort" autocomplete="address-level2" required></label>
+    <label>Zusätzliche Hinweise (optional)<textarea name="Hinweise" rows="3"></textarea></label>
+    <p class="cart-note">Mit dem Absenden fragst du die Bestellung verbindlich an. Wir bestätigen Verfügbarkeit, Versandkosten und Gesamtbetrag per E-Mail. Die Rechnung wird der Lieferung beigelegt.</p>
+    <button class="checkout" type="submit">Bestellung absenden</button>
+  </form>
+</aside>
+<script>
+/* PRODUKTE: Bitte Namen und Preise vor dem Livegang ergänzen.
+   Preise in Euro als Zahl eintragen, z.B. price: 24.90 */
+const products=[
+ {id:"bracelet-1",name:"Midnight",type:"SCHWARZ & GRAU",description:"Dunkle, marmorierte Perlen und silberfarbene Akzente – schlicht, modern und ausdrucksstark.",price:null,image:"armband-schwarz-grau.png"},
+ {id:"bracelet-2",name:"Rosé Amethyst",type:"ROSA & VIOLETT",description:"Sanfte Rosétöne treffen auf violette Perlen und goldfarbene Details – verspielt und liebevoll kombiniert.",price:null,image:"armband-rosa-violett.png"},
+ {id:"bracelet-3",name:"Ocean Breeze",type:"BLAU, TÜRKIS & WEISS",description:"Frische Blau- und Türkistöne mit hellen Akzenten – inspiriert von Meer und Sommer.",price:null,image:"armband-blau-tuerkis.png"},
+ {id:"bracelet-4",name:"Golden Pearl",type:"WEISS & GOLD",description:"Cremeweiße Perlen mit goldfarbenen Elementen – ein zarter, zeitloser Begleiter.",price:null,image:"armband-weiss-gold.png"}
+];
+const euro=n=>new Intl.NumberFormat("de-DE",{style:"currency",currency:"EUR"}).format(n);
+const cart={};
+const productsEl=document.getElementById("products");
+function renderProducts(){
+ productsEl.innerHTML=products.map(p=>`<article class="product"><div class="product-art"><img src="${p.image}" alt="${p.name} Armband – ${p.type}"></div><div class="product-info"><small>${p.type}</small><h3>${p.name}</h3><p>${p.description}</p><button class="add" data-add="${p.id}">In den Warenkorb</button></div></article>`).join("");
+}
+function renderCart(){
+ const entries=Object.entries(cart).filter(([id,q])=>q>0);
+ document.getElementById("cartCount").textContent=entries.reduce((s,[id,q])=>s+q,0);
+ const box=document.getElementById("cartItems");
+ if(!entries.length){box.innerHTML='<div class="empty">Dein Warenkorb ist noch leer.</div>';document.getElementById("cartTotal").textContent=euro(0);document.getElementById("checkoutBtn").disabled=true;return;}
+ box.innerHTML=entries.map(([id,q])=>{const p=products.find(x=>x.id===id);return `<div class="cart-item"><div><strong>${p.name}</strong><small>${p.price==null?"Preis wird ergänzt":euro(p.price)}</small></div><div class="qty"><button data-qty="${id}" data-delta="-1">−</button>${q}<button data-qty="${id}" data-delta="1">+</button></div></div>`}).join("");
+ const allPriced=entries.every(([id])=>Number.isFinite(products.find(p=>p.id===id).price)&&products.find(p=>p.id===id).price>0);
+ const total=entries.reduce((s,[id,q])=>s+(products.find(p=>p.id===id).price||0)*q,0);
+ document.getElementById("cartTotal").textContent=allPriced?euro(total):"Preis folgt";
+ document.getElementById("checkoutBtn").disabled=false;
+ document.getElementById("checkoutNote").textContent="Kauf auf Rechnung: Wir bestätigen den Gesamtbetrag und die Versandkosten per E-Mail.";
+}
+productsEl.addEventListener("click",e=>{const b=e.target.closest("[data-add]");if(!b)return;cart[b.dataset.add]=(cart[b.dataset.add]||0)+1;renderCart();document.getElementById("cartPanel").classList.add("open");});
+document.getElementById("cartItems").addEventListener("click",e=>{const b=e.target.closest("[data-qty]");if(!b)return;const id=b.dataset.qty;cart[id]=Math.max(0,(cart[id]||0)+Number(b.dataset.delta));renderCart();});
+document.getElementById("cartOpen").onclick=()=>document.getElementById("cartPanel").classList.add("open");
+document.getElementById("cartClose").onclick=()=>document.getElementById("cartPanel").classList.remove("open");
+const introSection=document.getElementById("intro");
+const introVideo=document.getElementById("introVideo");
+const enterBtn=document.getElementById("enterBtn");
+const videoHint=document.getElementById("videoHint");
+enterBtn.addEventListener("click",async()=>{
+  enterBtn.disabled=true;
+  enterBtn.textContent="Video startet …";
+  introVideo.muted=false;
+  introVideo.volume=1;
+  try{
+    await introVideo.play();
+    enterBtn.style.display="none";
+    videoHint.textContent="Viel Freude beim Anschauen";
+  }catch(error){
+    introVideo.muted=true;
+    enterBtn.disabled=false;
+    enterBtn.textContent="Erneut versuchen";
+    videoHint.textContent="Bitte tippe erneut, um das Video mit Ton zu starten.";
+  }
+});
+introVideo.addEventListener("ended",()=>{
+  introSection.classList.add("is-finished");
+  window.setTimeout(()=>{
+    introSection.style.display="none";
+    document.getElementById("collection").scrollIntoView({behavior:"smooth",block:"start"});
+  },950);
+});
+
+document.getElementById("checkoutBtn").onclick=()=>{
+ const entries=Object.entries(cart).filter(([id,q])=>q>0);
+ if(!entries.length)return;
+ const summary=entries.map(([id,q])=>{const p=products.find(x=>x.id===id);return `${p.name} (${p.type}) – Menge: ${q} – Einzelpreis: ${p.price==null?"wird per E-Mail bestätigt":euro(p.price)}`;}).join("\\n");
+ document.getElementById("orderSummary").value=summary+"\\nGesamtbetrag und Versandkosten: werden vor Versand per E-Mail bestätigt. Zahlungsart: Rechnung nach Erhalt der Ware.";
+ document.getElementById("orderForm").hidden=false;
+ document.getElementById("orderForm").scrollIntoView({behavior:"smooth",block:"start"});
+};
+const orderForm=document.getElementById("orderForm");
+orderForm.addEventListener("submit",()=>{
+  // FormSubmit requires a hosted page; send the customer back to this shop URL after submission.
+  document.getElementById("formSubmitNext").value=window.location.origin+window.location.pathname+"?bestellung=gesendet#collection";
+});
+if(new URLSearchParams(window.location.search).get("bestellung")==="gesendet"){
+  const notice=document.createElement("div");
+  notice.textContent="Vielen Dank! Deine Bestellanfrage wurde übermittelt. Wir melden uns per E-Mail.";
+  notice.style.cssText="position:fixed;z-index:50;top:18px;left:50%;transform:translateX(-50%);background:#f7f4ef;color:#302b27;border:1px solid #a48d70;padding:16px 22px;max-width:90vw;text-align:center;box-shadow:0 8px 30px #0002";
+  document.body.appendChild(notice);
+  setTimeout(()=>notice.remove(),8000);
+}
+document.getElementById("year").textContent=new Date().getFullYear();
+renderProducts();renderCart();
+</script>
+</body></html>
